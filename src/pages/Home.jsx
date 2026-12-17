@@ -279,7 +279,7 @@ export default function Home() {
           <div className="intro-copy">
             <p className="eyebrow">Chieveley Recreational Centre</p>
             <h2 className="display">A hall for <span className="thin">the whole village.</span></h2>
-            <p className="lede">A main hall, club room, two kitchens, a bar and a recreation ground on the High Street. Run by volunteers, open to everyone, from Newbury and West Berkshire and beyond.</p>
+            <p className="lede">A main hall, meeting room, two kitchens, a bar and a recreation ground on the High Street. Run by volunteers, open to everyone, from Newbury and West Berkshire and beyond.</p>
             <Photo label="The large main hall" className="intro-photo" w={1400} />
           </div>
           <div className="intro-side">

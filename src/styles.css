@@ -1888,3 +1888,30 @@ body.home-intro .site-header {
 
 /* Document pills (PDF / DOC) share one width so the titles line up. */
 .doc-ic { min-width: 54px; text-align: center; }
+
+/* ---------- Hire › Pitches & field: one card per pitch ---------- */
+.pitch-grid {
+  list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+}
+.pitch-card {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  padding: clamp(20px, 2.4vw, 30px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  transition: background-color var(--soft);
+}
+.pitch-card:hover { background: rgba(255,255,255,.45); }
+.pitch-card .h3 { margin-bottom: 4px; }
+.pitch-card p:last-child { margin-top: auto; padding-top: 10px; }
+.pitch-no { font-size: 13px; letter-spacing: .14em; opacity: .6; }
+.pitch-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 28px; }
+.pitch-foot > p { max-width: 52ch; }
+.pitch-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+@media (max-width: 1100px) { .pitch-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .pitch-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .pitch-grid { grid-template-columns: 1fr; } }
+
+/* ---------- What's on › This week at the hall: Hallmaster's public events list ---------- */
+.live-list { margin-top: clamp(40px, 6vw, 72px); }
+.live-list > .muted { margin-bottom: 18px; }
+.cal-iframe.cal-iframe-list { height: 560px; }
+@media (max-width: 700px) { .cal-iframe.cal-iframe-list { height: 520px; } }

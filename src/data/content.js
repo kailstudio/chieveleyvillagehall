@@ -46,6 +46,9 @@ export const SITE = {
   // requests), hall number 11088. It is shown inside Hire › Booking calendar
   // and opens full screen from there. Swap for the new URL if it ever moves.
   bookingSystemUrl: 'https://v2.hallmaster.co.uk/Scheduler/View/11088',
+  // Hallmaster's public events list for the hall (from Hallmaster's
+  // Integration page). Shown live on What's on › Upcoming events.
+  eventListUrl: 'https://v2.hallmaster.co.uk/Diary/ViewHallEventList/11088',
   // "What we charge" price list (Hire › Prices). The files the site links to
   // live in public/files/ (copied from the old Wix site, November 2026). To
   // update one, replace the file there, keeping its name, or change the link.
@@ -63,7 +66,7 @@ export const NAV = [
   },
   {
     label: 'Hire the hall', to: 'hire',
-    children: [['rooms', 'Rooms & facilities'], ['prices', 'Prices'], ['how-to-book', 'How to book'], ['calendar', 'Booking calendar'], ['documents', 'Hirer documents'], ['dog-shows', 'Dog shows & outdoor events'], ['reviews', 'What hirers say'], ['photos', 'Photos of the hall']],
+    children: [['rooms', 'Rooms & facilities'], ['pitches', 'Pitches & field'], ['prices', 'Prices'], ['how-to-book', 'How to book'], ['calendar', 'Booking calendar'], ['documents', 'Hirer documents'], ['dog-shows', 'Dog shows & outdoor events'], ['reviews', 'What hirers say'], ['photos', 'Photos of the hall']],
   },
   {
     label: 'Support us', to: 'support',
@@ -83,6 +86,8 @@ export const CTA = { book: 'hire/how-to-book', donate: 'support/donate' };
 export const REDIRECTS = {
   booking: 'hire/how-to-book',
   facilities: 'hire/rooms',
+  pitches: 'hire/pitches',
+  field: 'hire/pitches',
   'dog-clubs': 'hire/dog-shows',
   gallery: 'hire/photos',
   'regular-events': 'whats-on/classes',
@@ -114,10 +119,21 @@ export const COFFEE_STOP = {
     'Our community Coffee Stop returns for a second 10-week trial from 14 January 2027. Drop in for a hot drink, a slice of something and a catch-up with neighbours. Full details will be shared here soon.',
 };
 
+// The five outdoor pitches on the recreation ground (Hire › Pitches & field).
+// `booking` is the name exactly as it appears under "Select Room" on the
+// Hallmaster calendar, so hirers can find it. Check the descriptions with the hall team.
+export const PITCHES = [
+  { name: 'Cricket pitch', booking: 'Cricket pitch', text: 'For cricket matches and practice through the summer season.' },
+  { name: 'Adult pitch', booking: 'Adult Football Pitch', text: 'A full-size football pitch for adult matches and training.' },
+  { name: 'Junior pitch', booking: 'Junior Football Pitch', text: 'A smaller football pitch for junior and youth teams.' },
+  { name: 'Dog ring', booking: 'Dog Ring', text: 'An outdoor ring for dog shows, classes and pet club events.' },
+  { name: 'Centre field', booking: 'Centre Field', text: 'The open field in the middle of the ground, for fetes, markets and outdoor events. Pet shows can book it with the whole hall.' },
+];
+
 export const BOOKING_STEPS = [
   {
-    title: 'Choose a room',
-    text: 'Pick the room or area under "Select Room". The Facilities page describes each space.',
+    title: 'Choose a room or pitch',
+    text: 'Pick the room, pitch or area under "Select Room". Rooms & facilities and Pitches & field describe each space.',
   },
   {
     title: 'Pick a date',
@@ -292,12 +308,12 @@ export const CLUB_500 = {
   ],
 };
 
-export const GALLERY_INTERIOR = ['Large main hall', 'Large main hall, garden side', 'Main hall kitchen', 'Entrance into Club Room', 'The Club Room', 'Bar area in the Club Room'];
+export const GALLERY_INTERIOR = ['Large main hall', 'Large main hall, garden side', 'Main hall kitchen', 'Entrance into the Meeting Room', 'The Meeting Room', 'The Bar Room'];
 
 export const FACILITY_PHOTOS = [
   'Chieveley Village Hall', 'Cricketers', 'Watching cricket', 'Party in the hall', 'Ladies night', 'Gardening Club',
   'Children in the playground watching fireworks', 'Fun in the snow', 'Rhodesian Ridgeback show', 'Cold Ash FC ready to strike',
-  'Things get hot in the kitchen', 'The Club Room bar',
+  'Things get hot in the kitchen', 'Behind the bar',
 ];
 
 // ---------------------------------------------------------------------------
@@ -358,14 +374,14 @@ export const PHOTOS = {
   // Rooms
   'Main hall': mainHallWindows,
   'Main hall kitchen': mainHallKitchen,
-  'Club room': clubRoom,
-  'Club room kitchen & bar': clubRoomBar,
+  'Meeting room': clubRoom,
+  'Bar room': clubRoomBar,
   // Take a look inside
   'Large main hall': mainHall,
   'Large main hall, garden side': mainHallWindows,
-  'Entrance into Club Room': clubRoomEntrance,
-  'The Club Room': clubRoom,
-  'Bar area in the Club Room': clubRoomBar,
+  'Entrance into the Meeting Room': clubRoomEntrance,
+  'The Meeting Room': clubRoom,
+  'The Bar Room': clubRoomBar,
   'Grounds & recreation ground': cricketClub,
   'Playground & parking': playground,
   // Hall in use
@@ -380,7 +396,7 @@ export const PHOTOS = {
   'Rhodesian Ridgeback show': U.dogShow,
   'Cold Ash FC ready to strike': U.cricket,
   'Things get hot in the kitchen': U.kitchen,
-  'The Club Room bar': U.bar,
+  'Behind the bar': U.bar,
   // Past events
   'Christmas lunch': U.banquet,
   'Pet show': U.collie,

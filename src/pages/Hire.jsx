@@ -1,4 +1,4 @@
-import { SITE, HIRE_DOCS, BOOKING_STEPS, REVIEWS, GALLERY_INTERIOR, PHOTOS, img } from '../data/content.js';
+import { SITE, HIRE_DOCS, BOOKING_STEPS, REVIEWS, GALLERY_INTERIOR, PHOTOS, PITCHES, img } from '../data/content.js';
 import StepStack from '../components/StepStack.jsx';
 import RoomFan from '../components/RoomFan.jsx';
 import Testimonials from '../components/Testimonials.jsx';
@@ -8,9 +8,9 @@ import { PageHeader, JumpLinks, Photo, Arrow, AvailabilityCard } from '../compon
 const SPACES = [
   { name: 'Main hall', text: 'A large, open hall with a sprung floor, for parties, classes, shows and receptions.' },
   { name: 'Main hall kitchen', text: 'A kitchen serving the main hall for catering and events.' },
-  { name: 'Club room', text: 'A smaller room for meetings, clubs and gatherings.' },
-  { name: 'Club room kitchen & bar', text: 'A kitchen and bar area alongside the club room.' },
-  { name: 'Grounds & recreation ground', text: 'Level grounds used for cricket, football, dog shows, the fete and fireworks.' },
+  { name: 'Meeting room', text: 'A smaller room for meetings, clubs and gatherings.' },
+  { name: 'Bar room', text: 'A bar and kitchen alongside the meeting room.' },
+  { name: 'Grounds & recreation ground', text: 'Level grounds with a cricket pitch, adult and junior football pitches, a dog ring and the centre field.' },
   { name: 'Playground & parking', text: "A children's playground and ample parking, including for large vehicles." },
 ];
 
@@ -20,9 +20,9 @@ const INTERIOR_FRAMING = {
   'Large main hall': '50% 30%',
   'Large main hall, garden side': '50% 40%',
   'Main hall kitchen': '50% 45%',
-  'Entrance into Club Room': '50% 40%',
-  'The Club Room': '50% 45%',
-  'Bar area in the Club Room': '50% 40%',
+  'Entrance into the Meeting Room': '50% 40%',
+  'The Meeting Room': '50% 45%',
+  'The Bar Room': '50% 40%',
 };
 
 export default function Hire() {
@@ -36,7 +36,7 @@ export default function Hire() {
         </div>
       </PageHeader>
       <JumpLinks page="hire" links={[
-        ['rooms', 'Rooms & facilities'], ['prices', 'Prices'], ['how-to-book', 'How to book'], ['calendar', 'Booking calendar'], ['documents', 'Documents'],
+        ['rooms', 'Rooms & facilities'], ['pitches', 'Pitches & field'], ['prices', 'Prices'], ['how-to-book', 'How to book'], ['calendar', 'Booking calendar'], ['documents', 'Documents'],
         ['dog-shows', 'Dog shows & outdoor events'], ['reviews', 'What hirers say'], ['photos', 'Photos'],
       ]} />
 
@@ -46,12 +46,42 @@ export default function Hire() {
           <div className="section-head">
             <div>
               <p className="eyebrow">Rooms &amp; facilities</p>
-              <h2 className="display">A main hall, club room, <span className="thin">two kitchens and a bar</span></h2>
+              <h2 className="display">A main hall, meeting room, <span className="thin">two kitchens and a bar</span></h2>
             </div>
             <p className="muted">Pick the space that fits your event, then choose it under "Select Room" when you book.</p>
           </div>
           <RoomFan spaces={SPACES} />
           <p className="fan-hint muted small">Click a room to take a closer look.</p>
+        </div>
+      </section>
+
+      {/* ---------- Pitches & field (names match Hallmaster's "Select Room") ---------- */}
+      <section id="pitches" className="band band-mint">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Pitches &amp; field</p>
+              <h2 className="display">Five pitches <span className="thin">on the recreation ground</span></h2>
+            </div>
+            <p className="muted">Each pitch has its own booking calendar. Choose it by name under "Select Room" to see when it's free.</p>
+          </div>
+          <ul className="pitch-grid">
+            {PITCHES.map((p, i) => (
+              <li key={p.name} className="pitch-card">
+                <span className="pitch-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="h3">{p.name}</h3>
+                <p>{p.text}</p>
+                <p className="muted small">Book it as <strong>{p.booking}</strong></p>
+              </li>
+            ))}
+          </ul>
+          <div className="pitch-foot">
+            <p className="muted small">The field is a public open space, so hirers don't have exclusive use of it. See where each pitch is on the field zones plan.</p>
+            <div className="pitch-links">
+              <a className="btn btn-solid" href="#/hire/calendar">Check pitch availability <Arrow /></a>
+              <a className="text-link" href="./files/field-zones-plan.pdf" target="_blank" rel="noreferrer">Field zones plan (PDF) <Arrow /></a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -115,7 +145,7 @@ export default function Hire() {
               <p className="eyebrow">Booking calendar</p>
               <h2 className="display">Check <span className="thin">availability</span></h2>
             </div>
-            <p className="muted">Choose a room under "Select Room", then click + on a date to request it. {SITE.bookingsManager} checks and approves each request.</p>
+            <p className="muted">Choose a room or pitch under "Select Room", then click + on a date to request it. {SITE.bookingsManager} checks and approves each request.</p>
           </div>
           <div className="cal-frame">
             <div className="cal-bar">

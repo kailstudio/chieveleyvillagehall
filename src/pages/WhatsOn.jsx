@@ -125,6 +125,24 @@ export default function WhatsOn() {
               })}
             </ul>
           )}
+
+          {/* Live list of public bookings from the hall's Hallmaster calendar. */}
+          <div className="live-list">
+            <h3 className="h3">Coming up <span className="thin">at the hall</span></h3>
+            <p className="muted small">Classes, matches and public events booked on our calendar, updated automatically.</p>
+            <div className="cal-frame">
+              <div className="cal-bar">
+                <span className="cal-live"><i aria-hidden="true" /> Live from our calendar</span>
+                <a className="cal-open" href={SITE.eventListUrl} target="_blank" rel="noreferrer">Open full list <Arrow /></a>
+              </div>
+              <iframe
+                className="cal-iframe cal-iframe-list"
+                src={SITE.eventListUrl}
+                title="Public events at Chieveley Village Hall"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
